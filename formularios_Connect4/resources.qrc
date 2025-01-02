@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/infoIcon.png</file>
+        <file>estilos/estilos.qss</file>
+    </qresource>
+</RCC>

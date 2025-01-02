@@ -1,0 +1,32 @@
+QToolButton {
+    border: none;
+    background: transparent;
+}
+
+QLineEdit {
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+QPushButton {
+    background: transparent;
+    border: none;
+}
+
+QPushButton:hover {
+    color:#005a9e;
+}
+
+QPushButton#loginButton {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+
+QPushButton#loginButton:hover {
+    background-color: #005a9e;
+}
