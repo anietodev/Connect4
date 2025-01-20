@@ -1,0 +1,50 @@
+QToolButton {
+    border: none;
+    background: transparent;
+}
+
+QLineEdit {
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+QFrame#errorFrame {
+    background-color: #e67777; /* Color de fondo */
+    border: 2px solid #e84a4a; /* Borde sólido */
+    border-radius: 5px; /* Bordes redondeados */
+    padding: 5px; /* Espaciado interno */
+}
+
+QLabel#errorLabel {
+    color:#d62222;
+}
+
+QPushButton {
+    background: transparent;
+    border: none;
+}
+
+QPushButton:hover {
+    color:#005a9e;
+}
+
+QPushButton#errorButton {
+    color:#db1818;
+}
+
+QPushButton#errorButton:hover {
+    color:#ba1313;
+}
+
+QPushButton#verifyCodeButton {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+QPushButton#verifyCodeButton:hover {
+    background-color: #005a9e;
+}

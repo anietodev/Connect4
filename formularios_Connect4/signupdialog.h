@@ -15,16 +15,19 @@ public:
     explicit SignupDialog(QWidget * parent = nullptr);
     ~SignupDialog();
 
-    bool isValidUsername() const;
-    bool isValidPassword() const;
-    bool isValidEmail() const;
-    bool isValidBirthDate() const;
-
 private slots:
     void onSignupClicked();
+    void validateUsername();
+    void validateEmail();
+    void validatePassword();
+    void validateConfirmPassword();
 
 private:
     Ui::SignupDialog * ui;
+    bool validUsername;
+    bool validEmail;
+    bool validPassword;
+    bool validConfirmPassword;
 };
 
 #endif // SIGNUPDIALOG_H

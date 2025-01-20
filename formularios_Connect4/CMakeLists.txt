@@ -26,6 +26,13 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         logindialog.h logindialog.cpp logindialog.ui
         resources.qrc
         signupdialog.h signupdialog.cpp signupdialog.ui
+        utils.h utils.cpp
+        rememberpassworddialog.h rememberpassworddialog.cpp rememberpassworddialog.ui
+        modifyuserdialog.h modifyuserdialog.cpp modifyuserdialog.ui
+        verificationcodedialog.h verificationcodedialog.cpp verificationcodedialog.ui
+        rememberpasswordenddialog.h rememberpasswordenddialog.cpp rememberpasswordenddialog.ui
+        signupsuccessfuldialog.h signupsuccessfuldialog.cpp signupsuccessfuldialog.ui
+
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET formularios_Connect4 APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

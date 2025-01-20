@@ -1,0 +1,16 @@
+QLabel#avatarImageLabel {
+    border-radius: 20px;
+    background-color: #f0f0f0;
+}
+
+QPushButton {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+QPushButton:hover {
+    background-color: #005a9e;
+}

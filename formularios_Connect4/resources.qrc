@@ -1,6 +1,18 @@
 <RCC>
     <qresource prefix="/">
-        <file>icons/infoIcon.png</file>
-        <file>estilos/estilos.qss</file>
+        <file>images/icons/infoIcon.png</file>
+	<file>images/icons/upload.png</file>
+	<file>images/icons/upload-sign.svg</file>
+	<file>images/icons/openPadlock.png</file>
+	<file>images/icons/greenTick.png</file>
+	<file>images/icons/redCross.png</file>
+	<file>images/avatars/default.png</file>
+        <file>estilos/loginEstilos.qss</file>
+	<file>estilos/signupEstilos.qss</file>
+	<file>estilos/modifyUserEstilos.qss</file>
+	<file>estilos/signupSuccesfulEstilos.qss</file>
+	<file>estilos/verificationCodeEstilos.qss</file>
+	<file>estilos/rememberPasswordEstilos.qss</file>
+	<file>estilos/rememberPasswordEndEstilos.qss</file>
     </qresource>
 </RCC>

@@ -1,0 +1,48 @@
+QToolButton {
+    border: none;
+    background: transparent;
+}
+
+QLineEdit {
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+QLabel#avatarImageLabel {
+    border-radius: 20px;
+    background-color: #f0f0f0;
+}
+
+QPushButton {
+    background: transparent;
+    border: none;
+}
+
+QPushButton:hover {
+    color:#005a9e;
+}
+
+QPushButton#signupButton {
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+QPushButton#signupButton:hover {
+    background-color: #005a9e;
+}
+
+QPushButton#uploadFileButton {
+    background-color: #63f26f;
+    color: black;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+QPushButton#uploadFileButton:hover {
+    background-color: #3dba48;
+}
