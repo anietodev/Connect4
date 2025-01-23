@@ -1,3 +1,11 @@
+/*
+ * Autor: Andrea
+ * Fecha: 23/01/2025
+ * Descripción: Este archivo define la clase VerificationCodeDialog, que representa una ventana
+ * en nuestra aplicación para ingresar y verificar un código de verificación. Incluye funcionalidades para
+ * validar el código, manejar errores y cambiar entre campos de entrada de manera fluida.
+ */
+
 #ifndef VERIFICATIONCODEDIALOG_H
 #define VERIFICATIONCODEDIALOG_H
 

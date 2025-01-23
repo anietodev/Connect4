@@ -1,3 +1,12 @@
+/*
+ * Autor: Andrea
+ * Fecha: 23/01/2025
+ * Descripción: Este archivo implementa la lógica de la clase SignupDialog, que representa una ventana
+ * de registro en la aplicación. La ventana permite al usuario proporcionar un nombre de usuario, correo electrónico,
+ * contraseña, y otros datos necesarios para registrarse. Incluye validaciones en tiempo real, funcionalidad para
+ * subir imágenes de perfil y conectividad con otras ventanas de la aplicación.
+ */
+
 #include "utils.h"
 #include "logindialog.h"
 #include "signupdialog.h"
@@ -9,6 +18,11 @@
 #include <QRegularExpressionValidator>
 #include <QFile>
 
+/**
+ * @brief Constructor de la clase SignupDialog.
+ * Inicializa los elementos gráficos, aplica configuraciones de estilo, y conecta señales con los slots.
+ * @param parent Puntero al widget padre (opcional, por defecto nullptr).
+ */
 SignupDialog::SignupDialog(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::SignupDialog)
@@ -18,17 +32,19 @@ SignupDialog::SignupDialog(QWidget *parent)
     , validConfirmPassword(false)
 {
     ui->setupUi(this);
-    this->setMaximumSize(500,700);
 
-    // Cargar la hoja de estilos
-    QFile file(":/estilos/signupEstilos.qss"); // Si está en recursos (.qrc)
+    // Configurar el tamaño máximo de la ventana
+    this->setMaximumSize(500, 700);
+
+    // Cargar la hoja de estilos desde un recurso externo
+    QFile file(":/estilos/signupEstilos.qss");
     if (file.open(QFile::ReadOnly)) {
         QString styleSheet = QString::fromUtf8(file.readAll());
-        this->setStyleSheet(styleSheet); // Aplicar a toda la aplicación
+        this->setStyleSheet(styleSheet); // Aplicar la hoja de estilos
         file.close();
     }
 
-    // Establecer un tamaño fijo para los campos
+    // Configurar propiedades de los campos de texto
     ui->usernameLineEdit->setFixedSize(250, 30);
     ui->usernameLineEdit->setMaxLength(15);
     ui->usernameLineEdit->setPlaceholderText("ej.,Pepe_Palotes24");
@@ -39,9 +55,9 @@ SignupDialog::SignupDialog(QWidget *parent)
     ui->confirmPasswordLineEdit->setFixedSize(250, 30);
     ui->confirmPasswordLineEdit->setMaxLength(20);
 
-    // Configurar el orden del tab
-    ui->usernameLineEdit->setFocus();  // Establecer el primer widget (usernameLineEdit) con foco
-    QWidget::setTabOrder(ui->usernameLineEdit, ui->emailLineEdit); // El foco va de usernameLineEdit a emailLineEdit
+    // Configurar el orden del tab para la navegación entre campos
+    ui->usernameLineEdit->setFocus(); // Establecer foco inicial en el campo de nombre de usuario
+    QWidget::setTabOrder(ui->usernameLineEdit, ui->emailLineEdit);
     QWidget::setTabOrder(ui->emailLineEdit, ui->passwordLineEdit);
     QWidget::setTabOrder(ui->passwordLineEdit, ui->confirmPasswordLineEdit);
     QWidget::setTabOrder(ui->confirmPasswordLineEdit, ui->birthdateDateEdit);
@@ -49,27 +65,23 @@ SignupDialog::SignupDialog(QWidget *parent)
     QWidget::setTabOrder(ui->uploadFileButton, ui->signupButton);
     QWidget::setTabOrder(ui->signupButton, ui->loginButton);
 
-
-    // Ocultar labels de error de los campos
+    // Ocultar inicialmente las etiquetas de error
     Utils::hideLabel(ui->errorUsernameLabel);
     Utils::hideLabel(ui->errorEmailLabel);
     Utils::hideLabel(ui->errorPasswordLabel);
     Utils::hideLabel(ui->errorConfirmPasswordLabel);
 
-    // Configurar las labels de error para que el texto se ajuste al tamanyo de la label
+    // Hacer que el texto de las etiquetas de error se ajuste automáticamente
     ui->errorUsernameLabel->setWordWrap(true);
     ui->errorEmailLabel->setWordWrap(true);
     ui->errorPasswordLabel->setWordWrap(true);
     ui->errorConfirmPasswordLabel->setWordWrap(true);
 
-    // Establecer campos de contraseña para ocultar caracteres
+    // Configurar los campos de contraseña para ocultar los caracteres
     ui->passwordLineEdit->setEchoMode(QLineEdit::Password);
     ui->confirmPasswordLineEdit->setEchoMode(QLineEdit::Password);
 
-    // Establecer boton de registrarse como predeterminado
-    ui->signupButton->setDefault(true);
-
-    // CONFIGURAR ACCION OCULTAR/MOSTRAR CONTRASENYA
+    // Configurar botones para mostrar/ocultar contraseñas
     togglePasswordAction = new QAction(ui->passwordLineEdit);
     ui->passwordLineEdit->addAction(togglePasswordAction, QLineEdit::TrailingPosition);
     togglePasswordAction->setIcon(QIcon(":/images/icons/eye_closed.png"));
@@ -80,55 +92,52 @@ SignupDialog::SignupDialog(QWidget *parent)
     toggleConfirmPasswordAction->setIcon(QIcon(":/images/icons/eye_closed.png"));
     toggleConfirmPasswordAction->setToolTip("Mostrar/ocultar la contraseña");
 
-
-    // CONFIGURAR BOTON UPLOAD
+    // Configurar el botón de subida de archivos
     QIcon icon(":/images/icons/upload-sign.svg");
     ui->uploadFileButton->setIcon(icon);
 
-
-    // CONFIGURAR IMAGEN AVATAR
+    // Configurar imagen de avatar por defecto
     QString imagePath = ":/images/avatars/default.png";
-
-    // Establecer imagen del avatar por defecto
     Utils::setCircularImage(ui->avatarImageLabel, imagePath, 40);
 
-
-    // Conectar la señal textChanged del QLineEdit al slot de validacion
+    // Conectar señales a los slots correspondientes
     connect(ui->usernameLineEdit, &QLineEdit::textChanged, this, &SignupDialog::validateUsername);
     connect(ui->emailLineEdit, &QLineEdit::textChanged, this, &SignupDialog::validateEmail);
     connect(ui->passwordLineEdit, &QLineEdit::textChanged, this, &SignupDialog::validatePassword);
     connect(ui->confirmPasswordLineEdit, &QLineEdit::textChanged, this, &SignupDialog::validateConfirmPassword);
-
-    // Conectar el botón de registrarse
     connect(ui->signupButton, &QPushButton::clicked, this, &SignupDialog::onSignupClicked);
-
-    // Conectar el botón a la función para seleccionar y cambiar la imagen
     connect(ui->uploadFileButton, &QPushButton::clicked, this, &SignupDialog::on_uploadFile_clicked);
-
-    // Conectar la accion del boton para cambiar el modo de la contrasenya
     connect(togglePasswordAction, &QAction::triggered, this, [this]() {
         togglePasswordVisibility(ui->passwordLineEdit);
     });
-
-    // Conectar la accion del boton para cambiar el modo de la contrasenya
     connect(toggleConfirmPasswordAction, &QAction::triggered, this, [this]() {
         togglePasswordVisibility(ui->confirmPasswordLineEdit);
     });
-
-    // Conectar la señal del botón a la función que abre LoginDialog
     connect(ui->loginButton, &QPushButton::clicked, this, &SignupDialog::onLoginClicked);
 }
 
+/**
+ * @brief Destructor de la clase SignupDialog.
+ * Libera la memoria asociada a la interfaz de usuario.
+ */
 SignupDialog::~SignupDialog()
 {
     delete ui;
 }
 
+/**
+ * @brief Maneja la acción al hacer clic en el botón de registro.
+ *
+ * Verifica que todos los campos sean válidos. Si lo son, cierra el cuadro de diálogo
+ * actual y muestra un cuadro de diálogo de registro exitoso. Si no son válidos,
+ * muestra mensajes de error en los campos correspondientes y coloca el foco en el
+ * primer campo inválido.
+ */
 void SignupDialog::onSignupClicked()
 {
     if (validUsername && validEmail && validPassword && validConfirmPassword)
     {
-        // Cerrar el dialogo actual
+        // Cerrar el diálogo actual
         this->close();
 
         // Crear y mostrar SignupSuccessfulDialog
@@ -137,62 +146,65 @@ void SignupDialog::onSignupClicked()
     }
     else
     {
-        if(ui->usernameLineEdit->text().isEmpty())
+        // Validar cada campo y mostrar errores si están vacíos
+        if (ui->usernameLineEdit->text().isEmpty())
         {
             QString errorText = "Se requiere nombre de usuario";
             Utils::showLabelWithText(ui->errorUsernameLabel, errorText);
             ui->usernameLineEdit->setStyleSheet("color: red; border: 2px solid red;");
-
             validUsername = false;
         }
-        if(ui->emailLineEdit->text().isEmpty())
+        if (ui->emailLineEdit->text().isEmpty())
         {
             QString errorText = "Se requiere correo electrónico";
             Utils::showLabelWithText(ui->errorEmailLabel, errorText);
             ui->emailLineEdit->setStyleSheet("color: red; border: 2px solid red;");
-
             validEmail = false;
         }
-        if(ui->passwordLineEdit->text().isEmpty())
+        if (ui->passwordLineEdit->text().isEmpty())
         {
             QString errorText = "Se requiere contraseña";
             Utils::showLabelWithText(ui->errorPasswordLabel, errorText);
             ui->passwordLineEdit->setStyleSheet("color: red; border: 2px solid red;");
-
             validPassword = false;
         }
-        if(ui->confirmPasswordLineEdit->text().isEmpty())
+        if (ui->confirmPasswordLineEdit->text().isEmpty())
         {
             QString errorText = "Se requiere confirmar contraseña";
             Utils::showLabelWithText(ui->errorConfirmPasswordLabel, errorText);
             ui->confirmPasswordLineEdit->setStyleSheet("color: red; border: 2px solid red;");
-
             validConfirmPassword = false;
         }
 
-        // Poner el foco en el primer campo invalido
-        if(!validUsername)
+        // Poner el foco en el primer campo inválido
+        if (!validUsername)
         {
             ui->usernameLineEdit->setFocus();
         }
-        else if(!validEmail)
+        else if (!validEmail)
         {
             ui->emailLineEdit->setFocus();
         }
-        else if(!validPassword)
+        else if (!validPassword)
         {
             ui->passwordLineEdit->setFocus();
         }
-        else if(!validConfirmPassword)
+        else if (!validConfirmPassword)
         {
             ui->confirmPasswordLineEdit->setFocus();
         }
     }
 }
 
+/**
+ * @brief Maneja la acción al hacer clic en el botón de iniciar sesión.
+ *
+ * Cierra el cuadro de diálogo de registro actual y abre el cuadro de diálogo
+ * para iniciar sesión.
+ */
 void SignupDialog::onLoginClicked()
 {
-    // Cerrar el dialogo actual
+    // Cerrar el diálogo actual
     this->close();
 
     // Crear y mostrar LoginDialog
@@ -200,11 +212,17 @@ void SignupDialog::onLoginClicked()
     loginDialog.exec();
 }
 
-
+/**
+ * @brief Maneja la acción al hacer clic en el botón para subir archivo.
+ *
+ * Abre un cuadro de diálogo para que el usuario seleccione una imagen de su dispositivo.
+ * Si se selecciona un archivo, actualiza el avatar mostrado en el cuadro de diálogo
+ * con la imagen elegida.
+ */
 void SignupDialog::on_uploadFile_clicked()
 {
-    // Abrir un cuadro de dialogo para seleccionar una imagen
-    QString filePath = QFileDialog::getOpenFileName(this, "Seleccionar Imagen", "", "Imagenes (*.png *.jpg *.jpeg *.bmp)");
+    // Abrir un cuadro de diálogo para seleccionar una imagen
+    QString filePath = QFileDialog::getOpenFileName(this, "Seleccionar Imagen", "", "Imágenes (*.png *.jpg *.jpeg *.bmp)");
 
     // Si el usuario selecciona un archivo, actualizar el avatar
     if (!filePath.isEmpty())
@@ -213,45 +231,37 @@ void SignupDialog::on_uploadFile_clicked()
     }
 }
 
+/**
+ * @brief Valida el nombre de usuario en tiempo real.
+ * Asegura que el nombre de usuario cumpla con los requisitos de longitud y caracteres permitidos.
+ */
 void SignupDialog::validateUsername()
 {
     QString text = ui->usernameLineEdit->text();
-
-    // Definir una expresión regular para un nombre de usuario válido
-    QRegularExpression usernameRegex("^[a-zA-Z0-9_-]{6,15}$");  // Entre 6 y 15 caracteres (letras, números, guion bajo, guion)
-
+    QRegularExpression usernameRegex("^[a-zA-Z0-9_-]{6,15}$"); // Requisitos: 6-15 caracteres, letras, números, guiones
     QRegularExpressionValidator validator(usernameRegex);
 
-    int pos = 0;  // Posición inicial para la validación
+    int pos = 0;
     QValidator::State state = validator.validate(text, pos);
 
-    if (state == QValidator::Acceptable)
-    {
-        // Si es válido, muestra un mensaje positivo
-        QString tickIconPath = ":/images/icons/greenTick.png";
-        //Utils::addIconToLineEdit(ui->usernameLineEdit, tickIconPath);
+    if (state == QValidator::Acceptable) {
         ui->usernameLineEdit->setStyleSheet("color: green; border: 2px solid green;");
         Utils::hideLabel(ui->errorUsernameLabel);
-
         validUsername = true;
     }
     else
     {
-        // Si es invalido, muestra un mensaje de error
-
-        // El nombre de usuario debe contener entre 6 y 15 caracteres o dígitos sin espacios, pudiendo usar guiones o sub-guiones
         QString errorText = "El nombre de usuario debe tener entre 6 y 15 caracteres, solo letras, números, '_' o '-'";
-        Utils::showLabelWithText(ui->errorUsernameLabel, errorText); 
+        Utils::showLabelWithText(ui->errorUsernameLabel, errorText);
         ui->usernameLineEdit->setStyleSheet("color: red; border: 2px solid red;");
-
         validUsername = false;
-
-        if(text.isEmpty())
-        {
-            ui->usernameLineEdit->setPlaceholderText("");
-        }
     }
 }
+
+/**
+ * @brief Valida el email en tiempo real.
+ * Asegura que el email cumpla con los requisitos de longitud y caracteres permitidos.
+ */
 void SignupDialog::validateEmail()
 {
     QString email = ui->emailLineEdit->text();
@@ -289,6 +299,10 @@ void SignupDialog::validateEmail()
     }
 }
 
+/**
+ * @brief Valida la contraseña en tiempo real.
+ * Asegura que la contraseña cumpla con los requisitos de longitud y caracteres permitidos.
+ */
 void SignupDialog::validatePassword()
 {
     QString text = ui->passwordLineEdit->text();
@@ -321,6 +335,11 @@ void SignupDialog::validatePassword()
         validPassword = false;
     }
 }
+
+/**
+ * @brief Valida la repetición de contraseña en tiempo real.
+ * Asegura que la repetición de contraseña coincida con la contraseña previamente introducida.
+ */
 void SignupDialog::validateConfirmPassword()
 {
     QString password = ui->passwordLineEdit->text();
@@ -345,7 +364,17 @@ void SignupDialog::validateConfirmPassword()
     }
 }
 
-void SignupDialog::togglePasswordVisibility(QLineEdit * lineEdit)
+
+/**
+ * @brief Muestra u oculta la contraseña en un QLineEdit.
+ *
+ * Esta función alterna entre el modo de visibilidad de contraseña en un campo QLineEdit.
+ * Si la contraseña está oculta, se muestra el texto y se cambia el icono correspondiente.
+ * Si está visible, se oculta el texto nuevamente.
+ *
+ * @param lineEdit Puntero al QLineEdit que contiene la contraseña.
+ */
+void SignupDialog::togglePasswordVisibility(QLineEdit *lineEdit)
 {
     if (!lineEdit) return;  // Verificar que el QLineEdit no sea nulo
 

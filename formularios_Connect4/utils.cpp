@@ -1,144 +1,162 @@
+/*
+ * Autor: Andrea
+ * Fecha: 23/01/2025
+ * Descripción: Este archivo contiene la implementación de utilidades auxiliares para la interfaz de usuario,
+ * como configuración de imágenes circulares, manejo de QLabel, QLineEdit y ventanas emergentes (QMessageBox).
+ */
+
 /*** CODIGO OBTENIDO USANDO CHATGPT ***/
 
 #include "utils.h"
 #include <QPainter>
 #include <QMessageBox>
 
-void Utils::setCircularImage(QLabel * label, const QString & imagePath, int size)
+/**
+ * @brief Configura una QLabel con una imagen circular.
+ * @param label QLabel donde se mostrará la imagen circular.
+ * @param imagePath Ruta de la imagen a cargar.
+ * @param size Tamaño del círculo (ancho y alto de la QLabel).
+ */
+void Utils::setCircularImage(QLabel *label, const QString &imagePath, int size)
 {
     QImage image;
-    // Carga la imagen
+
+    // Cargar la imagen desde la ruta proporcionada.
     if (!image.load(imagePath))
     {
-        // Manejar el caso en que la imagen no se encuentre
+        // Manejo de error: mostrar mensaje si la imagen no se encuentra.
         label->setText("Error: Imagen no encontrada");
         label->setAlignment(Qt::AlignCenter);
         return;
     }
 
-    // Escalar la imagen al tamaño deseado
+    // Escalar la imagen al tamaño deseado manteniendo la proporción.
     QImage scaledImage = image.scaled(size, size, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
 
-    // Crear un QPixmap con fondo transparente
+    // Crear un QPixmap transparente para dibujar el círculo.
     QPixmap circularPixmap(size, size);
     circularPixmap.fill(Qt::transparent);
 
+    // Dibujar la imagen en forma de círculo.
     QPainter painter(&circularPixmap);
     painter.setRenderHint(QPainter::Antialiasing);
-    painter.setRenderHint(QPainter::SmoothPixmapTransform);
-
-    // Dibujar un círculo con la imagen como relleno
-    QBrush brush(QPixmap::fromImage(scaledImage));
-    painter.setBrush(brush);
+    painter.setBrush(QBrush(QPixmap::fromImage(scaledImage)));
     painter.setPen(Qt::NoPen);
     painter.drawEllipse(0, 0, size, size);
 
-    // Asignar el pixmap resultante al QLabel
+    // Configurar el QLabel con la imagen circular.
     label->setPixmap(circularPixmap);
-
-    // Configurar el QLabel para ser un círculo si no lo está
     label->setFixedSize(size, size);
-    //label->setStyleSheet(QString("border-radius: %1px;").arg(size / 2));
     label->setAlignment(Qt::AlignCenter);
 }
 
-void Utils::setImage(QLabel * label, const QString & imagePath, int size)
+/**
+ * @brief Configura una QLabel con una imagen escalada.
+ * @param label QLabel donde se mostrará la imagen.
+ * @param imagePath Ruta de la imagen a cargar.
+ * @param size Tamaño máximo de la QLabel (ancho y alto).
+ */
+void Utils::setImage(QLabel *label, const QString &imagePath, int size)
 {
-    // Cargar la imagen desde el archivo
     QPixmap pixmap(imagePath);
 
     if (!pixmap.isNull())
     {
-        // Escalar la imagen al tamaño deseado manteniendo la relación de aspecto
+        // Escalar la imagen al tamaño deseado manteniendo la relación de aspecto.
         QPixmap scaledPixmap = pixmap.scaled(size, size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-
-        // Asignar el pixmap escalado al QLabel
         label->setPixmap(scaledPixmap);
-
-        // Ajustar el tamaño del QLabel si es necesario
         label->setFixedSize(size, size);
         label->setAlignment(Qt::AlignCenter);
     }
     else
     {
-        // Manejar el caso en que la imagen no se encuentre
+        // Manejo de error: mostrar mensaje si la imagen no se encuentra.
         label->setText("Error: Imagen no encontrada");
         label->setAlignment(Qt::AlignCenter);
     }
 }
 
-// Funcion para agregar un icono a un QLineEdit
-void Utils::addIconToLineEdit(QLineEdit * lineEdit, const QString & iconPath)
+/**
+ * @brief Agrega un ícono a un QLineEdit.
+ * @param lineEdit QLineEdit al que se añadirá el ícono.
+ * @param iconPath Ruta del ícono a agregar.
+ */
+void Utils::addIconToLineEdit(QLineEdit *lineEdit, const QString &iconPath)
 {
-    // Verificar si ya existe una acción en la posición de la derecha (TrailingPosition)
-    QList<QAction*> actions = lineEdit->actions();
-
+    // Verificar si ya existe una acción asociada al QLineEdit.
     QAction *iconAction = nullptr;
-    for (QAction *action : actions)
+    for (QAction *action : lineEdit->actions())
     {
-        // Verificar si la acción está asociada al QLineEdit (su parentWidget)
         if (action->parent() == lineEdit)
         {
-            iconAction = action;  // Encontrar la acción existente asociada
+            iconAction = action;
             break;
         }
     }
 
-    // Si no se encontró una acción, crear una nueva
+    // Crear una nueva acción si no existe.
     if (!iconAction)
     {
         iconAction = new QAction(lineEdit);
         lineEdit->addAction(iconAction, QLineEdit::TrailingPosition);
     }
 
-    // Establecer el nuevo icono (puede ser un icono de tick o cross)
-    iconAction->setIcon(QIcon(iconPath));  // Establecer el nuevo icono
+    // Asignar el ícono a la acción.
+    iconAction->setIcon(QIcon(iconPath));
 }
 
-// Funcion para mostrar una etiqueta con texto
-void Utils::showLabelWithText(QLabel * label, const QString & text, bool centerText)
+/**
+ * @brief Muestra un QLabel con texto opcionalmente centrado.
+ * @param label QLabel donde se mostrará el texto.
+ * @param text Texto a mostrar en el QLabel.
+ * @param centerText Indica si el texto debe estar centrado.
+ */
+void Utils::showLabelWithText(QLabel *label, const QString &text, bool centerText)
 {
     if (!label)
-    {
-        return;  // Asegurarse de que la etiqueta no sea nula
-    }
+        return; // Verificar que el QLabel no sea nulo.
 
-    // Asignar el texto al QLabel
     label->setText(text);
 
-    // Centrar el texto si se indica
     if (centerText)
     {
         label->setAlignment(Qt::AlignCenter);
     }
 
-    // Hacer visible el QLabel
     label->setVisible(true);
 }
 
-void Utils::hideLabel(QLabel * label)
+/**
+ * @brief Oculta un QLabel.
+ * @param label QLabel a ocultar.
+ */
+void Utils::hideLabel(QLabel *label)
 {
     if (!label)
-    {
-        return;  // Asegurarse de que la etiqueta no sea nula
-    }
+        return; // Verificar que el QLabel no sea nulo.
 
-    // Ocultar el QLabel
     label->setVisible(false);
 }
 
-void Utils::showEmailMessageBox(const QString & emailMessage) {
+/**
+ * @brief Muestra una ventana emergente (QMessageBox) con un mensaje de correo electrónico.
+ * @param emailMessage Mensaje que se mostrará en la ventana emergente.
+ */
+void Utils::showEmailMessageBox(const QString &emailMessage)
+{
     QMessageBox messageBox;
     messageBox.setIcon(QMessageBox::Information);
     messageBox.setWindowTitle("Mensaje de Correo");
-    messageBox.setText("Código de Verificación: " + emailMessage); // Contenido del mensaje
-    messageBox.setStandardButtons(QMessageBox::Ok); // Boton "OK"
+    messageBox.setText("Código de Verificación: " + emailMessage);
+
+    // Agregar botón "OK".
+    messageBox.setStandardButtons(QMessageBox::Ok);
     messageBox.setDefaultButton(QMessageBox::Ok);
 
-    // Anyadir icono de email
-    QPixmap icon(":/images/icons/email.png"); // Ruta al icono
-    QPixmap scaledIcon = icon.scaled(40, 40, Qt::KeepAspectRatio, Qt::SmoothTransformation); // Escalado a 64x64 px
-    messageBox.setIconPixmap(scaledIcon); // Establecer el icono escalado
+    // Agregar un ícono al mensaje.
+    QPixmap icon(":/images/icons/email.png");
+    QPixmap scaledIcon = icon.scaled(40, 40, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    messageBox.setIconPixmap(scaledIcon);
 
-    messageBox.exec(); // Muestra la ventana
+    messageBox.exec();
 }

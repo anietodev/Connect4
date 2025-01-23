@@ -1,3 +1,11 @@
+/*
+ * Autor: Andrea
+ * Fecha: 23/01/2025
+ * Descripción: Este archivo define la clase ModifyUserDialog, que gestiona una ventana de diálogo para
+ * modificar los datos de un usuario en la aplicación. Permite cambiar información como el correo
+ * electrónico, la contraseña y la imagen de perfil, incluyendo validación de los campos.
+ */
+
 #ifndef MODIFYUSERDIALOG_H
 #define MODIFYUSERDIALOG_H
 

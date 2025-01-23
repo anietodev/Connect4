@@ -1,3 +1,11 @@
+/*
+ * Autor: Andrea
+ * Fecha: 23/01/2025
+ * Descripción: Este archivo define la clase RememberPasswordDialog, que gestiona una ventana de diálogo para
+ * la recuperación de contraseñas en la aplicación. Incluye campos para ingresar el nombre de usuario y correo
+ * electrónico, validación de entradas y envío de un código de verificación.
+ */
+
 #ifndef REMEMBERPASSWORDDIALOG_H
 #define REMEMBERPASSWORDDIALOG_H
 
