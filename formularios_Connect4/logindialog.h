@@ -2,6 +2,7 @@
 #define LOGINDIALOG_H
 
 #include <QDialog>
+#include <QLineEdit>
 
 namespace Ui {
 class LoginDialog;
@@ -15,14 +16,19 @@ public:
     explicit LoginDialog(QWidget *parent = nullptr);
     ~LoginDialog();
 
-    bool isAuthenticated() const;
-
 private slots:
     void onLoginClicked();
+    void onSignupClicked();
+    void onForgotPasswordClicked();
+    void onErrorButtonClicked();
+    void togglePasswordVisibility(QLineEdit * lineEdit);
 
 private:
     Ui::LoginDialog * ui;
-    bool authenticated = false;
+    bool validUsername();
+    bool validPassword();
+    QAction * togglePasswordAction;
+
 };
 
 #endif // LOGINDIALOG_H

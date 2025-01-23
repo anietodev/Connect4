@@ -15,8 +15,19 @@ public:
     explicit VerificationCodeDialog(QWidget *parent = nullptr);
     ~VerificationCodeDialog();
 
+private slots:
+    void onVerifyCodeClicked();
+    void onErrorButtonClicked();
+    void onNumberChanged();
+    void onForwardClicked();
+
 private:
-    Ui::VerificationCodeDialog *ui;
+    Ui::VerificationCodeDialog * ui;
+    quint32 firstCodeNumber;
+    quint32 secondCodeNumber;
+    quint32 thirdCodeNumber;
+    quint32 fourthCodeNumber;
+    void generateRandomCode();
 };
 
 #endif // VERIFICATIONCODEDIALOG_H

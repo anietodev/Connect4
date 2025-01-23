@@ -14,9 +14,10 @@ class Utils {
 public:
     static void setCircularImage(QLabel * label, const QString & imagePath, int size);
     static void setImage(QLabel * label, const QString & imagePath, int size);
-    static void addIconToLineEdit(QLineEdit *lineEdit, const QString &iconPath);
+    static void addIconToLineEdit(QLineEdit * lineEdit, const QString & iconPath);
     static void showLabelWithText(QLabel * label, const QString & text, bool centerText = false);
     static void hideLabel(QLabel * label);
+    static void showEmailMessageBox(const QString & emailMessage);
 };
 
 #endif // UTILS_H

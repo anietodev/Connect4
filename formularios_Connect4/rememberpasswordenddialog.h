@@ -15,6 +15,9 @@ public:
     explicit RememberPasswordEndDialog(QWidget *parent = nullptr);
     ~RememberPasswordEndDialog();
 
+private slots:
+    void onLoginClicked();
+
 private:
     Ui::RememberPasswordEndDialog *ui;
 };

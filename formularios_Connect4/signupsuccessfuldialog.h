@@ -15,6 +15,9 @@ public:
     explicit SignupSuccessfulDialog(QWidget *parent = nullptr);
     ~SignupSuccessfulDialog();
 
+private slots:
+    void onPlayClicked();
+
 private:
     Ui::SignupSuccessfulDialog *ui;
 };

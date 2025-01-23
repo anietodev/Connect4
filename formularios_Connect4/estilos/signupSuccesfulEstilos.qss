@@ -14,3 +14,8 @@ QPushButton {
 QPushButton:hover {
     background-color: #005a9e;
 }
+
+QPushButton:focus {
+    border: 2px solid blue;
+    outline: none;
+}

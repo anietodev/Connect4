@@ -1,4 +1,5 @@
 #include "utils.h"
+#include "logindialog.h"
 #include "rememberpasswordenddialog.h"
 #include "ui_rememberpasswordenddialog.h"
 #include <QMessageBox>
@@ -19,13 +20,29 @@ RememberPasswordEndDialog::RememberPasswordEndDialog(QWidget *parent)
         file.close();
     }
 
+    // Establecer boton de iniciar sesion como predeterminado
+    ui->loginButton->setDefault(true);
+
     // CONFIGURAR IMAGEN CANDADO
     QString imagePath = ":/images/icons/openPadlock.png";
     Utils::setImage(ui->padlockImageLabel, imagePath, 40);
+
+    // Conectar la señal del botón a la función que abre Dialog2
+    connect(ui->loginButton, &QPushButton::clicked, this, &RememberPasswordEndDialog::onLoginClicked);
 
 }
 
 RememberPasswordEndDialog::~RememberPasswordEndDialog()
 {
     delete ui;
+}
+
+void RememberPasswordEndDialog::onLoginClicked()
+{
+    // Cerrar el dialogo actual
+    this->close();
+
+    // Crear y mostrar LoginDialog
+    LoginDialog loginDialog;
+    loginDialog.exec();
 }

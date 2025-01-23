@@ -19,14 +19,25 @@ SignupSuccessfulDialog::SignupSuccessfulDialog(QWidget *parent)
         file.close();
     }
 
+    // Establecer boton de jugar como predeterminado
+    ui->playButton->setDefault(true);
+
     // CONFIGURAR IMAGEN AVATAR
     QString imagePath = ":/images/avatars/default.png";
 
     // Establecer imagen del avatar por defecto
     Utils::setCircularImage(ui->avatarImageLabel, imagePath, 60);
+
+    // Conectar la señal del botón a la función que abre LoginDialog
+    connect(ui->playButton, &QPushButton::clicked, this, &SignupSuccessfulDialog::onPlayClicked);
 }
 
 SignupSuccessfulDialog::~SignupSuccessfulDialog()
 {
     delete ui;
+}
+
+void SignupSuccessfulDialog::onPlayClicked()
+{
+    accept(); // Cierra el dialogo con resultado "Aceptado"
 }

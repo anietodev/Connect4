@@ -3,15 +3,31 @@ QToolButton {
     background: transparent;
 }
 
+QDateEdit:focus {
+    border: 1px solid blue;
+}
+
 QLineEdit {
     border: 1px solid #cccccc;
     border-radius: 5px;
     padding: 5px;
 }
 
+QLineEdit:focus {
+    border: 2px solid blue;
+}
+
 QLabel#avatarImageLabel {
     border-radius: 20px;
     background-color: #f0f0f0;
+}
+
+QLabel#errorEmailLabel {
+    color: red;
+}
+
+QLabel#errorPasswordLabel {
+    color: red;
 }
 
 QPushButton {
@@ -21,6 +37,11 @@ QPushButton {
 
 QPushButton:hover {
     color:#005a9e;
+}
+
+QPushButton:focus {
+    border: 2px solid blue;
+    outline: none;
 }
 
 QPushButton#signupButton {
@@ -41,6 +62,10 @@ QPushButton#uploadFileButton {
     border: none;
     padding: 5px 10px;
     border-radius: 5px;
+}
+
+QPushButton#uploadFileButton:focus {
+    border: 2px solid blue;
 }
 
 QPushButton#uploadFileButton:hover {

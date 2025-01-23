@@ -2,6 +2,7 @@
 
 #include "utils.h"
 #include <QPainter>
+#include <QMessageBox>
 
 void Utils::setCircularImage(QLabel * label, const QString & imagePath, int size)
 {
@@ -124,4 +125,20 @@ void Utils::hideLabel(QLabel * label)
 
     // Ocultar el QLabel
     label->setVisible(false);
+}
+
+void Utils::showEmailMessageBox(const QString & emailMessage) {
+    QMessageBox messageBox;
+    messageBox.setIcon(QMessageBox::Information);
+    messageBox.setWindowTitle("Mensaje de Correo");
+    messageBox.setText("Código de Verificación: " + emailMessage); // Contenido del mensaje
+    messageBox.setStandardButtons(QMessageBox::Ok); // Boton "OK"
+    messageBox.setDefaultButton(QMessageBox::Ok);
+
+    // Anyadir icono de email
+    QPixmap icon(":/images/icons/email.png"); // Ruta al icono
+    QPixmap scaledIcon = icon.scaled(40, 40, Qt::KeepAspectRatio, Qt::SmoothTransformation); // Escalado a 64x64 px
+    messageBox.setIconPixmap(scaledIcon); // Establecer el icono escalado
+
+    messageBox.exec(); // Muestra la ventana
 }

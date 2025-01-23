@@ -15,8 +15,14 @@ public:
     explicit RememberPasswordDialog(QWidget *parent = nullptr);
     ~RememberPasswordDialog();
 
+private slots:
+    void onSendCodeClicked();
+    void onErrorButtonClicked();
+
 private:
-    Ui::RememberPasswordDialog *ui;
+    Ui::RememberPasswordDialog * ui;
+    bool validUsername();
+    bool validEmail();
 };
 
 #endif // REMEMBERPASSWORDDIALOG_H

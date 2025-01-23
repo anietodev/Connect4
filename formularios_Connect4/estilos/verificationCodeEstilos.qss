@@ -9,6 +9,15 @@ QLineEdit {
     padding: 5px;
 }
 
+QLineEdit:focus {
+    border: 2px solid blue;
+}
+
+QLineEdit:disabled {
+    background-color:#cccccc;
+    border: 1px solid #adadad;
+}
+
 QFrame#errorFrame {
     background-color: #e67777; /* Color de fondo */
     border: 2px solid #e84a4a; /* Borde sólido */
@@ -29,6 +38,11 @@ QPushButton:hover {
     color:#005a9e;
 }
 
+QPushButton:focus {
+    border: 2px solid blue;
+    outline: none;
+}
+
 QPushButton#errorButton {
     color:#db1818;
 }
@@ -47,4 +61,13 @@ QPushButton#verifyCodeButton {
 
 QPushButton#verifyCodeButton:hover {
     background-color: #005a9e;
+}
+
+QPushButton#verifyCodeButton:focus {
+    border: 2px solid blue;
+    outline: none;
+}
+
+QPushButton#verifyCodeButton:disabled {
+    background-color:#82a4bf;
 }

@@ -2,6 +2,8 @@
 #define SIGNUPDIALOG_H
 
 #include <QDialog>
+#include <QToolButton>
+#include <QLineEdit>
 
 namespace Ui {
 class SignupDialog;
@@ -17,10 +19,13 @@ public:
 
 private slots:
     void onSignupClicked();
+    void onLoginClicked();
+    void on_uploadFile_clicked();
     void validateUsername();
     void validateEmail();
     void validatePassword();
     void validateConfirmPassword();
+    void togglePasswordVisibility(QLineEdit * lineEdit);
 
 private:
     Ui::SignupDialog * ui;
@@ -28,6 +33,8 @@ private:
     bool validEmail;
     bool validPassword;
     bool validConfirmPassword;
+    QAction * togglePasswordAction;
+    QAction * toggleConfirmPasswordAction;
 };
 
 #endif // SIGNUPDIALOG_H

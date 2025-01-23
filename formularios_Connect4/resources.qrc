@@ -4,8 +4,9 @@
 	<file>images/icons/upload.png</file>
 	<file>images/icons/upload-sign.svg</file>
 	<file>images/icons/openPadlock.png</file>
-	<file>images/icons/greenTick.png</file>
-	<file>images/icons/redCross.png</file>
+	<file>images/icons/eye_open.png</file>
+	<file>images/icons/eye_closed.png</file>
+	<file>images/icons/email.png</file>
 	<file>images/avatars/default.png</file>
         <file>estilos/loginEstilos.qss</file>
 	<file>estilos/signupEstilos.qss</file>
